@@ -156,14 +156,13 @@ struct fixed_solver_constraints<-1>
     /// @brief Обрезание по приращению
     void trim_relative(Eigen::VectorXd& increment) const
     {
-        using std::max;
         double factor = 1;
         for (const auto& kvp : relative_boundary)
         {
             int sign = fixed_solvers::sgn(increment(kvp.first));
             if (sign * increment(kvp.first) > kvp.second) {
                 double current_factor = sign * increment(kvp.first) / kvp.second;
-                factor = max(factor, current_factor);
+                factor = std::max(factor, current_factor);
             }
         }
         if (factor > 1)
@@ -228,7 +227,6 @@ public:
     /// @brief Обрезание по максимуму
     void trim_max(Eigen::VectorXd& argument, Eigen::VectorXd& increment) const
     {
-        using std::max;
         double factor = 1;
 
         for (const auto& [index, max_value] : maximum)
@@ -242,7 +240,7 @@ public:
                 }
                 else {
                     double allowed_increment = max_value - argument[index];
-                    factor = max(factor, abs(increment[index]) / allowed_increment);
+                    factor = std::max(factor, std::abs(increment[index]) / allowed_increment);
                 }
             }
         }
@@ -256,7 +254,6 @@ public:
     /// @brief Обрезание по минимуму
     void trim_min(Eigen::VectorXd& argument, Eigen::VectorXd& increment) const
     {
-        using std::max;
         double factor = 1;
 
         for (const auto& [index, min_value] : minimum)
@@ -270,7 +267,7 @@ public:
                 }
                 else {
                     double allowed_decrement = argument[index] - min_value;
-                    factor = max(factor, abs(increment[index]) / allowed_decrement);
+                    factor = std::max(factor, std::abs(increment[index]) / allowed_decrement);
                 }
 
             }
@@ -370,7 +367,6 @@ struct fixed_solver_constraints
     void trim_min(const std::array<double, Dimension>& argument,
         std::array<double, Dimension>& increment) const
     {
-        using std::max;
         double factor = 1;
 
         for (size_t index = 0; index < increment.size(); ++index) {
@@ -389,7 +385,7 @@ struct fixed_solver_constraints
                 }
                 else {
                     double allowed_decrement = argument[index] - minimum[index];
-                    factor = max(factor, abs(increment[index]) / allowed_decrement);
+                    factor = std::max(factor, std::abs(increment[index]) / allowed_decrement);
                 }
 
             }
@@ -407,26 +403,22 @@ struct fixed_solver_constraints
     */
     void ensure_constraints(double& argument) const
     {
-        using std::min;
-        using std::max;
         if (!std::isnan(maximum)) {
-            argument = min(argument, maximum);
+            argument = std::min(argument, maximum);
         }
         if (!std::isnan(minimum)) {
-            argument = max(argument, minimum);
+            argument = std::max(argument, minimum);
         }
     }
     /// @brief Приводит значение аргумента внутрь ограничений мин/макс
     void ensure_constraints(std::array<double, 2>& argument) const
     {
-        using std::min;
-        using std::max;
         for (size_t index = 0; index < Dimension; ++index) {
             if (!std::isnan(maximum[index])) {
-                argument[index] = min(argument[index], maximum[index]);
+                argument[index] = std::min(argument[index], maximum[index]);
             }
             if (!std::isnan(minimum[index])) {
-                argument[index] = max(argument[index], minimum[index]);
+                argument[index] = std::max(argument[index], minimum[index]);
             }
 
         }
@@ -528,7 +520,6 @@ struct fixed_solver_constraints
     void trim_max(const std::array<double, Dimension>& argument,
         std::array<double, Dimension>& increment) const
     {
-        using std::max;
         double factor = 1;
 
         for (size_t index = 0; index < increment.size(); ++index) {
@@ -545,7 +536,7 @@ struct fixed_solver_constraints
                 }
                 else {
                     double allowed_increment = maximum[index] - argument[index];
-                    factor = max(factor, increment[index] / allowed_increment);
+                    factor = std::max(factor, increment[index] / allowed_increment);
                 }
             }
         }
@@ -564,7 +555,7 @@ struct fixed_solver_constraints
     {
         if (std::isnan(relative_boundary))
             return;
-        double abs_inc = abs(increment);
+        double abs_inc = std::abs(increment);
         if (abs_inc > relative_boundary) {
             double factor = abs_inc / relative_boundary;
             increment /= factor;
@@ -578,17 +569,16 @@ struct fixed_solver_constraints
     */
     void trim_relative(std::array<double, Dimension>& increment) const
     {
-        using std::max;
         double factor = 1;
         for (size_t index = 0; index < increment.size(); ++index) {
             if (std::isnan(relative_boundary[index])) {
                 continue;
             }
 
-            double abs_inc = abs(increment[index]);
+            double abs_inc = std::abs(increment[index]);
             if (abs_inc > relative_boundary[index]) {
                 double current_factor = abs_inc / relative_boundary[index];
-                factor = max(factor, current_factor);
+                factor = std::max(factor, current_factor);
             }
         }
         if (factor > 1)

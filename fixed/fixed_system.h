@@ -20,8 +20,7 @@
 /// @return Приращение
 inline double numeric_derivative_delta(double value, double epsilon)
 {
-    using std::max;
-    return epsilon * max(1.0, std::abs(value));
+    return epsilon * std::max(1.0, std::abs(value));
 }
 
 

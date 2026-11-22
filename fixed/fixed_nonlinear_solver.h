@@ -821,7 +821,7 @@ private:
             solver_parameters.constraints.trim_relative(p);
 
             //double var_increment_metric = argument_increment_factor(argument, p);
-            argument_increment_metric = std::max(abs(var_p), argument_increment_metric);
+            argument_increment_metric = std::max(std::abs(var_p), argument_increment_metric);
 
             // Информация о том, как изменялась целевая функция по траектории шага
             if (analysis != nullptr && solver_parameters.analysis.line_search_explore) {
@@ -887,11 +887,11 @@ private:
             }
 
             // Проверка критерия выхода по малому относительному приращению
-            argument_increment_metric = std::max(abs(var_p), argument_increment_metric);
+            argument_increment_metric = std::max(std::abs(var_p), argument_increment_metric);
 
             double var_increment_metric = solver_parameters.step_criteria_assuming_search_step
-                ? search_step * abs(var_p)
-                : abs(var_p);
+                ? search_step * std::abs(var_p)
+                : std::abs(var_p);
 
             argument_increment_metric = std::max(var_increment_metric, argument_increment_metric);
         }
@@ -944,9 +944,6 @@ public:
         fixed_solver_result_analysis_t<Dimension>* analysis = nullptr
     )
     {
-        using std::max;
-        using std::min;
-
         var_type& r = result->residuals;
         function_type& argument = result->argument;
         double& argument_increment_metric = result->argument_increment_metric;
@@ -1031,7 +1028,7 @@ public:
             else {
                 if (solver_parameters.residuals_norm_allow_force_success) {
                     result->result_code = numerical_result_code_t::Converged;
-                    int score = max(
+                    int score = std::max(
                         static_cast<int>(result->score),
                         static_cast<int>(convergence_score_t::Satisfactory));
                     result->score = static_cast<convergence_score_t>(score);
@@ -1068,11 +1065,10 @@ inline double fixed_newton_raphson<1>::argument_increment_factor(
     const double& argument,
     const double& argument_increment)
 {
-    using std::max;
-    double arg = max(1.0, abs(argument));
+    double arg = std::max(1.0, std::abs(argument));
     double inc = argument_increment;
 
-    double result = abs(inc / arg);
+    double result = std::abs(inc / arg);
     return result;
 }
 
@@ -1084,11 +1080,10 @@ template <std::ptrdiff_t Dimension>
 inline double fixed_newton_raphson<Dimension>::argument_increment_factor(
     const var_type& argument, const var_type& argument_increment)
 {
-    using std::max;
     double squared_sum = 0;
 
     for (int component = 0; component < argument_increment.size(); ++component) {
-        double arg = max(1.0, abs(argument[component]));
+        double arg = std::max(1.0, std::abs(argument[component]));
         double inc = argument_increment[component];
         squared_sum += pow(inc / arg, 2);
     }
