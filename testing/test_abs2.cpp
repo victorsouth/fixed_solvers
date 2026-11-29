@@ -45,18 +45,18 @@ TEST(NewtonRaphsonAbsRegression, ArgumentIncrementMetric_IsNotTruncated)
     // при усечении метрики до 0 критерий остановки срабатывает на 0-й итерации.
     struct LinearSystem : public fixed_system_t<1>
     {
-        double residuals(const double& x) override { return x - 3.0; }
+        double residuals(const double& x) override { return x - 3.77; }
         double jacobian_dense(const double& /*x*/) override { return 1.0; }
     };
 
     LinearSystem sys;
     fixed_solver_parameters_t<1, 0, golden_section_search> params;
-    params.argument_increment_norm = 1e-4;
+    params.argument_increment_norm = 1e-14;
 
     fixed_solver_result_t<1> result;
     fixed_newton_raphson<1>::solve(sys, 3.5, params, &result);
 
-    EXPECT_NEAR(result.argument, 3.0, 1e-8)
+    EXPECT_NEAR(result.argument, 3.77, 1e-8)
         << "Преждевременная сходимость: метрика приращения могла усечься до 0.";
     EXPECT_NEAR(result.residuals, 0.0, 1e-8);
     EXPECT_GE(result.iteration_count, 1u);

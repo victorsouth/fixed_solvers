@@ -821,7 +821,7 @@ private:
             solver_parameters.constraints.trim_relative(p);
 
             //double var_increment_metric = argument_increment_factor(argument, p);
-            argument_increment_metric = std::max(std::abs(var_p), argument_increment_metric);
+            argument_increment_metric = std::max(abs(var_p), argument_increment_metric);
 
             // Информация о том, как изменялась целевая функция по траектории шага
             if (analysis != nullptr && solver_parameters.analysis.line_search_explore) {
@@ -887,7 +887,7 @@ private:
             }
 
             // Проверка критерия выхода по малому относительному приращению
-            argument_increment_metric = std::max(std::abs(var_p), argument_increment_metric);
+            argument_increment_metric = std::max(abs(var_p), argument_increment_metric);
 
             double var_increment_metric = solver_parameters.step_criteria_assuming_search_step
                 ? search_step * abs(var_p)
