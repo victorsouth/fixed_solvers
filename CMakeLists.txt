@@ -98,6 +98,9 @@ add_executable(fs_tests
     testing/bisection.cpp
     testing/optimizer.cpp
     testing/newton_solver.cpp
+#    testing/test_abs_932ca85.cpp
+#    testing/test_proper_demo.cpp
+    testing/test_abs2.cpp
 )
 target_link_libraries(fs_tests fixed_solvers::fixed_solvers GTest::gtest)
 install(TARGETS fs_tests DESTINATION bin)
