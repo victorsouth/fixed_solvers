@@ -31,7 +31,7 @@ cmake -S . -B build_gcov \
     -DCMAKE_BUILD_TYPE=Release \
     -DFIXED_SOLVERS_BUILD_TESTS=ON \
     -DCMAKE_CXX_FLAGS="-w" \
-    -DCMAKE_CXX_FLAGS_DEBUG="--coverage -O0 -g" \
+    -DCMAKE_CXX_FLAGS_RELEASE="--coverage -O0 -g" \
     -DCMAKE_EXE_LINKER_FLAGS="--coverage"
 
 echo "===== GCOV: BUILD ====="
