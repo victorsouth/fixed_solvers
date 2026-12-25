@@ -15,7 +15,6 @@ apt-get install -y \
     make \
     libeigen3-dev \
     libgtest-dev \
-    libboost-all-dev \
     gcovr
 
 echo "===== GCOV: CHECK TOOLS ====="
@@ -47,7 +46,7 @@ echo "===== GCOV: REPORT ====="
 
 gcovr -r . \
     --object-directory build_gcov \
-    --filter '.*\.h$' \
+    --filter '.*/(fixed|testing)/.*\.(h|hpp)$' \
     --txt \
     --print-summary \
     --html-details build_gcov/coverage.html
