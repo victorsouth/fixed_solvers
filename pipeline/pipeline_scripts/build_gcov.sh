@@ -28,7 +28,7 @@ gcovr --version
 echo "===== GCOV: CONFIGURE ====="
 
 cmake -S . -B build_gcov \
-    -DCMAKE_BUILD_TYPE=Debug \
+    -DCMAKE_BUILD_TYPE=Release \
     -DFIXED_SOLVERS_BUILD_TESTS=ON \
     -DCMAKE_CXX_FLAGS="-w" \
     -DCMAKE_CXX_FLAGS_DEBUG="--coverage -O0 -g" \
