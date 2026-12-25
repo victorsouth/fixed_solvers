@@ -31,7 +31,8 @@ echo "===== GCOV: CONFIGURE ====="
 cmake -S . -B build_gcov \
     -DCMAKE_BUILD_TYPE=Debug \
     -DFIXED_SOLVERS_BUILD_TESTS=ON \
-    -DCMAKE_CXX_FLAGS="--coverage -O0 -g" \
+    -DCMAKE_CXX_FLAGS="-w" \
+    -DCMAKE_CXX_FLAGS_DEBUG="--coverage -O0 -g" \
     -DCMAKE_EXE_LINKER_FLAGS="--coverage"
 
 echo "===== GCOV: BUILD ====="
@@ -46,6 +47,8 @@ echo "===== GCOV: REPORT ====="
 
 gcovr -r . \
     --object-directory build_gcov \
+    --filter 'fixed/' \
+    --txt \
+    --print-summary \
     --html-details build_gcov/coverage.html
-
 echo "===== GCOV: FINISHED ====="
