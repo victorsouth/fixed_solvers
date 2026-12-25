@@ -129,4 +129,4 @@ GCov:
     expire_in: 1 week
     when: always
     paths:
-      - build_gcov/*.html
+    - build_gcov/coverage.html
