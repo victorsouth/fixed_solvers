@@ -46,7 +46,9 @@ echo "===== GCOV: REPORT ====="
 
 gcovr -r . \
     --object-directory build_gcov \
-    --filter '.*/(fixed|testing)/.*\.(h|hpp)$' \
+    --filter 'fixed/' \
+    --filter 'testing/' \
+    --exclude '/usr/include/.*' \
     --txt \
     --print-summary \
     --html-details build_gcov/coverage.html
