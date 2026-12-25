@@ -36,7 +36,7 @@ cmake -S . -B build_gcov \
 
 echo "===== GCOV: BUILD ====="
 
-cmake --build build_gcov --parallel 2
+cmake --build build_gcov
 
 echo "===== GCOV: TESTS ====="
 
