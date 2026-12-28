@@ -66,6 +66,7 @@ GCC_build:
     paths:
       - pipeline/pipeline_result/build_gcc_result
       - Libs/GCC
+      - build/
 
 #Сборка проекта Clang
 Clang_build:
