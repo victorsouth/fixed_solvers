@@ -97,7 +97,7 @@ Clang_build:
       #- pipeline/pipeline_result/build_mingw_result
       #- Libs/MinGW
 
-# Запуск тестов с использованием GTest
+# Запуск тестов с использованием GTest + сверка покрытия
 fs_tests:
   stage: Unit_Testing
   tags:
@@ -105,6 +105,7 @@ fs_tests:
   image: $DOCKER_REGISTRY/$DOCKER_REPO/gcc_cmake_boost_eigen_gtest:latest
   script:
     - bash pipeline/pipeline_scripts/tests_start.sh GCC fs_tests
+    - mkdir -p coverage && cd coverage && find ../build -name '*.gcda' -exec gcov -p -r -s "$CI_PROJECT_DIR" {} +
   needs: [GCC_build]
   dependencies: [GCC_build]
   allow_failure: false
@@ -115,17 +116,4 @@ fs_tests:
       - branches.txt
       - pipeline/pipeline_result
       - Libs
-
-      # Сборка и проверка покрытия тестами GCov
-GCov:
-  stage: GCov
-  tags:
-    - docker
-  image: hub.ktk.gubkin.ru/docker/gcc_cmake_boost_eigen_gtest:latest
-  script:
-    - cat /etc/os-release
-    - g++ --version
-    - cmake --version
-    - find / -name version.hpp -path *boost/version.hpp | xargs grep -h define.*BOOST_LIB_VERSION
-    - find / -name Macros.h -path *Eigen* | xargs grep -h define.*EIGEN_.*_VERSION
-    - find / -name GTestConfigVersion.cmake | xargs grep -h PACKAGE_VERSION
+      - coverage/
