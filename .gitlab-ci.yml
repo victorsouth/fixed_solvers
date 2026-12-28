@@ -121,12 +121,11 @@ GCov:
   stage: GCov
   tags:
     - docker
-  image: $DOCKER_REGISTRY/$DOCKER_REPO/gcc_cmake_boost_eigen_gtest:latest
+  image: hub.ktk.gubkin.ru/docker/gcc_cmake_boost_eigen_gtest:latest
   script:
-    - bash pipeline/pipeline_scripts/build_gcov.sh
-  allow_failure: true
-  artifacts:
-    expire_in: 1 week
-    when: always
-    paths:
-    - build_gcov/coverage.html
+    - cat /etc/os-release
+    - g++ --version
+    - cmake --version
+    - find / -name version.hpp -path *boost/version.hpp | xargs grep -h define.*BOOST_LIB_VERSION
+    - find / -name Macros.h -path *Eigen* | xargs grep -h define.*EIGEN_.*_VERSION
+    - find / -name GTestConfigVersion.cmake | xargs grep -h PACKAGE_VERSION
