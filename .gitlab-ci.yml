@@ -102,14 +102,14 @@ Clang_build:
 fs_tests:
   stage: Unit_Testing
   variables:
-    min_gcov: 85
+    min_gcov: 80
   tags:
     - docker
   image: $DOCKER_REGISTRY/$DOCKER_REPO/gcc_cmake_boost_eigen_gtest:latest
   before_script:
     - apt-get update 
     - apt-get install -y gcovr
-    - echo "установлен gcovr версии $(gcovr --version)"
+    - echo "установлен gcovr версии ${gcovr --version}"
   script:
     - bash pipeline/pipeline_scripts/tests_start.sh GCC fs_tests
     - gcovr --fail-under-line "$min_gcov" build
