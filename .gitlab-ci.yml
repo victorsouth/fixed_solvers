@@ -106,7 +106,8 @@ fs_tests:
   image: $DOCKER_REGISTRY/$DOCKER_REPO/gcc_cmake_boost_eigen_gtest:latest
   script:
     - bash pipeline/pipeline_scripts/tests_start.sh GCC fs_tests
-    - mkdir -p coverage && cd coverage && find ../build -name '*.gcda' -exec gcov -p -r -s "$CI_PROJECT_DIR" {} +
+    - gcovr -r . --print-summary build
+    - gcovr -r . --filter 'fixed/' --print-summary build
   needs: [GCC_build]
   dependencies: [GCC_build]
   allow_failure: false
