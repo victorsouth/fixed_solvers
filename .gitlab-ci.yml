@@ -109,7 +109,7 @@ fs_tests:
   before_script:
     - apt-get update 
     - apt-get install -y gcovr
-    - echo "установлен gcovr версии ${gcovr --version}"
+    - echo "установлен gcovr версии $(gcovr --version)"
   script:
     - bash pipeline/pipeline_scripts/tests_start.sh GCC fs_tests
     - gcovr --fail-under-line "$min_gcov" build
